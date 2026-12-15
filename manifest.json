@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube History to Google Calendar",
+  "version": "1.1.0",
+  "description": "Logs YouTube watch history from Google My Activity into a selected Google Calendar.",
+  "permissions": [
+    "identity",
+    "identity.email",
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://myactivity.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube History Logger (OFF)"
+  },
+  "oauth2": {
+    "client_id": "",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.readonly",
+      "https://www.googleapis.com/auth/calendar.events"
+    ]
+  }
+}
